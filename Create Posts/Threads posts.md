@@ -425,7 +425,7 @@ The request above creates a Threads media container that, once [published](https
 * **File Size:** 8 MB maximum.
 * **Aspect Ratio Limit:** 10:1
 * **Minimum Width:** 320 (will be scaled up to the minimum if necessary)
-* **Maximum Width:** 1440 (will be scaled down to the maximum if necessary)
+* **Maximum Dimensions:** Images larger than 4096 x 4096 pixels are scaled down to fit. Images with an aspect ratio of 2:1 or wider are scaled down to about 16.8 megapixels.
 * **Height:** Varies (depending on width and aspect ratio)
 * **Color Space:** sRGB. Images using other color spaces will have their color spaces converted to sRGB.
 
