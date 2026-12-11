@@ -1,52 +1,101 @@
-# Threads API 文件（Markdown 整理版）
+<div align="center">
 
-> Meta 官方 [Threads API 文件](https://developers.facebook.com/documentation/threads/) 的 Markdown 副本，共 50 頁，保留官方的章節結構，方便在編輯器、Git、AI 工具與 RAG 中搜尋與引用。
+# Threads API 文件
 
-- **最後同步**：2026-12-11（官方 Changelog 最新一筆：2026-08-18）
-- **性質**：非官方整理，文件內容的權利屬於 Meta；實際行為請以官方網站為準。
+Meta 官方 Threads API 文件的 Markdown 副本
+
+[![Threads](https://img.shields.io/badge/Threads-000000?style=for-the-badge&logo=threads&logoColor=white)](https://developers.facebook.com/documentation/threads/)
+[![Meta](https://img.shields.io/badge/Meta-0467DF?style=for-the-badge&logo=meta&logoColor=white)](https://developers.facebook.com/)
+[![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)](#命名與格式)
+
+[![Pages](https://img.shields.io/badge/pages-50-000000?style=flat-square)](#完整索引)
+[![Last sync](https://img.shields.io/badge/last%20sync-2026--12--11-0a7cff?style=flat-square)](#如何更新)
+[![Changelog](https://img.shields.io/badge/official%20changelog-2026--08--18-6e40c9?style=flat-square)](./Threads%20Changelog.md)
+[![Last commit](https://img.shields.io/github/last-commit/Scorpio-meow/Threads-API?style=flat-square&logo=github)](https://github.com/Scorpio-meow/Threads-API/commits/main)
+[![Repo size](https://img.shields.io/github/repo-size/Scorpio-meow/Threads-API?style=flat-square)](https://github.com/Scorpio-meow/Threads-API)
+
+[English](./README.en.md) · **繁體中文**
+
+[快速開始](#快速開始) ·
+[API 一覽](#api-一覽) ·
+[常見任務](#常見任務) ·
+[目錄結構](#目錄結構) ·
+[完整索引](#完整索引) ·
+[如何更新](#如何更新)
+
+</div>
 
 ## 快速開始
 
-1. 先讀 [Threads API](./Threads%20API.md)（總目錄）與 [Threads API overview](./Threads%20API%20overview.md)（速率限制、圖片與影片規格）。
-2. 依序讀 `Get Started/`：[Create an app for the Threads API](./Get%20Started/Create%20an%20app%20for%20the%20Threads%20API.md) → [Get access tokens](./Get%20Started/Get%20access%20tokens.md) → [Threads long-lived access tokens](./Get%20Started/Threads%20long-lived%20access%20tokens.md)。
-3. 之後依需求查下方的「常見任務速查」。
+1. [Threads API](./Threads%20API.md)、[Threads API overview](./Threads%20API%20overview.md)
+2. [Create an app for the Threads API](./Get%20Started/Create%20an%20app%20for%20the%20Threads%20API.md) → [Get access tokens](./Get%20Started/Get%20access%20tokens.md) → [Threads long-lived access tokens](./Get%20Started/Threads%20long-lived%20access%20tokens.md)
 
-## 常見任務速查
+## API 一覽
 
-| 我想… | 看這份 |
+```mermaid
+flowchart LR
+    A["threads.com/oauth/authorize"] -->|code| B["POST /oauth/access_token<br/>短效 token"]
+    B -->|th_exchange_token| C["GET /access_token<br/>長效 token"]
+    C -.->|th_refresh_token| C
+    C --> D["POST /{user-id}/threads"]
+    D --> E["POST /{user-id}/threads_publish"]
+```
+
+```bash
+curl -i -X POST \
+  -d "media_type=TEXT" \
+  --data-urlencode "text=<TEXT>" \
+  -d "access_token=<ACCESS_TOKEN>" \
+"https://graph.threads.com/v1.0/<THREADS_USER_ID>/threads"
+
+curl -i -X POST \
+  -d "creation_id=<MEDIA_CONTAINER_ID>" \
+  -d "access_token=<ACCESS_TOKEN>" \
+"https://graph.threads.com/v1.0/<THREADS_USER_ID>/threads_publish"
+```
+
+| 限制 | 值 |
 | --- | --- |
-| 建立 Meta app | [Create an app for the Threads API](./Get%20Started/Create%20an%20app%20for%20the%20Threads%20API.md) |
-| 取得或延長 access token | [Get access tokens](./Get%20Started/Get%20access%20tokens.md)、[Threads long-lived access tokens](./Get%20Started/Threads%20long-lived%20access%20tokens.md)、[App access tokens](./Get%20Started/App%20access%20tokens.md) |
-| 發文（單則、輪播） | [Threads posts](./Create%20Posts/Threads%20posts.md) |
-| 回覆貼文、管理回覆 | [Create replies](./Create%20Posts/Create%20replies.md)、[Threads reply management](./Retrieve%20and%20Manage%20Replies/Threads%20reply%20management.md) |
+| 發文數 | 24 小時 250 則，輪播算 1 則 |
+| API 呼叫量 | 24 小時 `4800 × Impressions` |
+| 貼文字數 | 500 字元 |
+| 發布前等待 | 約 30 秒 |
+| 長效 token | 60 天，滿 24 小時可刷新 |
+
+## 常見任務
+
+| 任務 | 文件 |
+| --- | --- |
+| 建立 app | [Create an app for the Threads API](./Get%20Started/Create%20an%20app%20for%20the%20Threads%20API.md) |
+| Access token | [Get access tokens](./Get%20Started/Get%20access%20tokens.md)、[Threads long-lived access tokens](./Get%20Started/Threads%20long-lived%20access%20tokens.md)、[App access tokens](./Get%20Started/App%20access%20tokens.md) |
+| 發文 | [Threads posts](./Create%20Posts/Threads%20posts.md) |
+| 回覆 | [Create replies](./Create%20Posts/Create%20replies.md)、[Threads reply management](./Retrieve%20and%20Manage%20Replies/Threads%20reply%20management.md) |
 | 讀取貼文與回覆 | [Retrieve user posts](./Retrieve%20and%20Discover%20Posts/Retrieve%20user%20posts.md)、[Retrieve media replies and conversations](./Retrieve%20and%20Manage%20Replies/Retrieve%20media%20replies%20and%20conversations.md) |
-| 搜尋關鍵字或主題標籤 | [Keyword and topic tag search](./Retrieve%20and%20Discover%20Posts/Keyword%20and%20topic%20tag%20search.md) |
-| 查看熱門趨勢（美國、日本） | [Threads trending topics](./Retrieve%20and%20Discover%20Posts/Threads%20trending%20topics.md) |
-| 查看成效數據 | [Threads Insights API](./Threads%20Insights%20API.md) |
-| 接收即時通知 | [Webhooks for Threads](./Webhooks%20for%20Threads.md) |
-| 嵌入貼文或個人檔案、做分享連結 | [Embed a Threads post](./Embed%20a%20Threads%20post.md)、[Web intents](./Web%20intents.md) |
-| 速率限制與媒體規格 | [Threads API overview](./Threads%20API%20overview.md) |
-| 排查錯誤、檢查 token | [Threads API troubleshooting](./Threads%20API%20Troubleshooting/Threads%20API%20troubleshooting.md)、[Debug access token](./Threads%20API%20Troubleshooting/Debug%20access%20token.md) |
-| 了解最近改了什麼 | [Threads Changelog](./Threads%20Changelog.md) |
+| 搜尋 | [Keyword and topic tag search](./Retrieve%20and%20Discover%20Posts/Keyword%20and%20topic%20tag%20search.md) |
+| 熱門趨勢 | [Threads trending topics](./Retrieve%20and%20Discover%20Posts/Threads%20trending%20topics.md) |
+| 成效數據 | [Threads Insights API](./Threads%20Insights%20API.md) |
+| Webhooks | [Webhooks for Threads](./Webhooks%20for%20Threads.md) |
+| 嵌入與分享連結 | [Embed a Threads post](./Embed%20a%20Threads%20post.md)、[Web intents](./Web%20intents.md) |
+| 疑難排解 | [Threads API troubleshooting](./Threads%20API%20Troubleshooting/Threads%20API%20troubleshooting.md)、[Debug access token](./Threads%20API%20Troubleshooting/Debug%20access%20token.md) |
+| 更新紀錄 | [Threads Changelog](./Threads%20Changelog.md) |
 
 ## 目錄結構
 
 | 資料夾 | 頁數 | 內容 |
 | --- | --- | --- |
 | 根目錄 | 9 | 總目錄、概覽、個人檔案、成效、Webhooks、oEmbed、Web Intents、刪除貼文、Changelog |
-| [`Get Started/`](./Get%20Started) | 5 | 建立 Meta app、取得短效／長效 user token、app access token |
-| [`Create Posts/`](./Create%20Posts) | 13 | 發文：單則與輪播、回覆、轉發、引用、幽靈貼文、投票、劇透、文字附件、分享到 IG 限時動態、地點標記、地理限制、替代文字 |
-| [`Retrieve and Discover Posts/`](./Retrieve%20and%20Discover%20Posts) | 5 | 讀取使用者貼文、被標記（Mentions）、關鍵字與主題標籤搜尋、熱門趨勢 |
-| [`Retrieve and Manage Replies/`](./Retrieve%20and%20Manage%20Replies) | 4 | 讀取回覆與對話串、隱藏回覆、控制誰能回覆、回覆審核 |
-| [`Threads API Reference/`](./Threads%20API%20Reference) | 10 | 各端點與參數的參考頁（Publishing、Media Retrieval、User、Insights 等） |
-| [`Threads API Troubleshooting/`](./Threads%20API%20Troubleshooting) | 2 | 疑難排解與 access token 除錯 |
-| [`Tools and Resources/`](./Tools%20and%20Resources) | 2 | Postman Collection 等工具 |
+| [`Get Started/`](./Get%20Started) | 5 | 建立 app、user token、app token |
+| [`Create Posts/`](./Create%20Posts) | 13 | 單則與輪播、回覆、轉發、引用、幽靈貼文、投票、劇透、文字附件、IG 限時動態、地點、地理限制、替代文字 |
+| [`Retrieve and Discover Posts/`](./Retrieve%20and%20Discover%20Posts) | 5 | 使用者貼文、Mentions、搜尋、熱門趨勢 |
+| [`Retrieve and Manage Replies/`](./Retrieve%20and%20Manage%20Replies) | 4 | 回覆與對話串、隱藏回覆、回覆權限、回覆審核 |
+| [`Threads API Reference/`](./Threads%20API%20Reference) | 10 | 端點與參數參考 |
+| [`Threads API Troubleshooting/`](./Threads%20API%20Troubleshooting) | 2 | 疑難排解、token 除錯 |
+| [`Tools and Resources/`](./Tools%20and%20Resources) | 2 | Postman Collection 等 |
 
 ## 完整索引
 
-每一列都附官方原頁網址，方便對照。
-
-### 根目錄
+<details>
+<summary><b>根目錄</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
@@ -60,7 +109,10 @@
 | [Web intents](./Web%20intents.md) | [https://developers.facebook.com/documentation/threads/threads-web-intents](https://developers.facebook.com/documentation/threads/threads-web-intents) |
 | [Threads Changelog](./Threads%20Changelog.md) | [https://developers.facebook.com/documentation/threads/changelog](https://developers.facebook.com/documentation/threads/changelog) |
 
-### Get Started
+</details>
+
+<details>
+<summary><b>Get Started</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
@@ -70,7 +122,10 @@
 | [Threads long-lived access tokens](./Get%20Started/Threads%20long-lived%20access%20tokens.md) | [https://developers.facebook.com/documentation/threads/get-started/long-lived-tokens](https://developers.facebook.com/documentation/threads/get-started/long-lived-tokens) |
 | [App access tokens](./Get%20Started/App%20access%20tokens.md) | [https://developers.facebook.com/documentation/threads/get-started/app-access-tokens](https://developers.facebook.com/documentation/threads/get-started/app-access-tokens) |
 
-### Create Posts
+</details>
+
+<details>
+<summary><b>Create Posts</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
@@ -88,7 +143,10 @@
 | [Geo-gated content](./Create%20Posts/Geo-gated%20content.md) | [https://developers.facebook.com/documentation/threads/posts/geo-gating](https://developers.facebook.com/documentation/threads/posts/geo-gating) |
 | [Alt text on Threads](./Create%20Posts/Alt%20text%20on%20Threads.md) | [https://developers.facebook.com/documentation/threads/posts/accessibility](https://developers.facebook.com/documentation/threads/posts/accessibility) |
 
-### Retrieve and Discover Posts
+</details>
+
+<details>
+<summary><b>Retrieve and Discover Posts</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
@@ -98,7 +156,10 @@
 | [Keyword and topic tag search](./Retrieve%20and%20Discover%20Posts/Keyword%20and%20topic%20tag%20search.md) | [https://developers.facebook.com/documentation/threads/keyword-search](https://developers.facebook.com/documentation/threads/keyword-search) |
 | [Threads trending topics](./Retrieve%20and%20Discover%20Posts/Threads%20trending%20topics.md) | [https://developers.facebook.com/documentation/threads/trending-topics](https://developers.facebook.com/documentation/threads/trending-topics) |
 
-### Retrieve and Manage Replies
+</details>
+
+<details>
+<summary><b>Retrieve and Manage Replies</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
@@ -107,7 +168,10 @@
 | [Retrieve media replies and conversations](./Retrieve%20and%20Manage%20Replies/Retrieve%20media%20replies%20and%20conversations.md) | [https://developers.facebook.com/documentation/threads/retrieve-and-manage-replies/replies-and-conversations](https://developers.facebook.com/documentation/threads/retrieve-and-manage-replies/replies-and-conversations) |
 | [Threads reply management](./Retrieve%20and%20Manage%20Replies/Threads%20reply%20management.md) | [https://developers.facebook.com/documentation/threads/reply-management](https://developers.facebook.com/documentation/threads/reply-management) |
 
-### Threads API Reference
+</details>
+
+<details>
+<summary><b>Threads API Reference</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
@@ -122,45 +186,45 @@
 | [oEmbed](./Threads%20API%20Reference/oEmbed.md) | [https://developers.facebook.com/documentation/threads/reference/oembed](https://developers.facebook.com/documentation/threads/reference/oembed) |
 | [Debug](./Threads%20API%20Reference/Debug.md) | [https://developers.facebook.com/documentation/threads/reference/debug](https://developers.facebook.com/documentation/threads/reference/debug) |
 
-### Threads API Troubleshooting
+</details>
+
+<details>
+<summary><b>Threads API Troubleshooting</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
 | [Threads API troubleshooting](./Threads%20API%20Troubleshooting/Threads%20API%20troubleshooting.md) | [https://developers.facebook.com/documentation/threads/troubleshooting](https://developers.facebook.com/documentation/threads/troubleshooting) |
 | [Debug access token](./Threads%20API%20Troubleshooting/Debug%20access%20token.md) | [https://developers.facebook.com/documentation/threads/troubleshooting/debug-access-token](https://developers.facebook.com/documentation/threads/troubleshooting/debug-access-token) |
 
-### Tools and Resources
+</details>
+
+<details>
+<summary><b>Tools and Resources</b></summary>
 
 | 頁面 | 官方網址 |
 | --- | --- |
 | [Tools and resources](./Tools%20and%20Resources/Tools%20and%20resources.md) | [https://developers.facebook.com/documentation/threads/tools-and-resources](https://developers.facebook.com/documentation/threads/tools-and-resources) |
 | [Threads API Postman collection](./Tools%20and%20Resources/Threads%20API%20Postman%20collection.md) | [https://developers.facebook.com/documentation/threads/tools-and-resources/postman-collection](https://developers.facebook.com/documentation/threads/tools-and-resources/postman-collection) |
 
+</details>
+
 ## 命名與格式
 
-- **檔名等於該頁的官方標題**（頁面的 H1，含大小寫），例如 `Threads poll attachments.md`、`Ghost posts.md`。官方改標題時，檔名也跟著改。
-- 內容與官方 Markdown 相同，只做兩件事：還原 HTML 實體（例如 `&lt;` 還原為 `<`），以及移除每頁結尾的「Full documentation index」提示行。
-- 檔案使用 LF 換行。在 Windows 上，Git 依 `core.autocrlf` 設定自動轉換。
+- 檔名 = 官方頁面標題（H1）。
+- 內容與官方相同，僅還原 HTML 實體、移除頁尾的「Full documentation index」行。
+- LF 換行。
 
 ## 如何更新
 
-官方站把每一頁都以原始 Markdown 提供：在頁面網址後加 `.md` 即可取得，頁面清單則在 `llms.txt`。
-
 ```bash
-# 頁面清單（目前為 50 頁）
 curl -sL https://developers.facebook.com/documentation/threads/llms.txt
-
-# 單頁原始 Markdown，例如 Changelog
 curl -sL https://developers.facebook.com/documentation/threads/changelog.md
 ```
 
-1. 先看 [Threads Changelog](./Threads%20Changelog.md) 與 `llms.txt`，判斷有沒有新增、移除或改名的頁面。
-2. 逐頁下載 `.md`，依上一節的規則處理後，與本 repo 的檔案比對，只更新有差異的檔案。
-3. 標題有變動的頁面，檔名一併改成新標題。
-4. 同步後更新本文件開頭的「最後同步」日期，並確認頁數與 `llms.txt` 一致。
+1. 對照 [Threads Changelog](./Threads%20Changelog.md) 與 `llms.txt`，找出新增、移除、改名的頁面。
+2. 頁面網址加 `.md` 取得原文，只更新有差異的檔案；改名的頁面同步改檔名。
+3. 更新兩份 README 徽章的日期與頁數。
 
 ## 聲明
 
-- 本 repo 為個人整理的非官方副本，與 Meta 無關，也未獲其背書。
-- 文件內容的著作權與相關權利屬於 Meta；本 repo 尚未另行附上授權條款。
-- 官方文件會持續更新，副本可能落後，正式開發前請對照官方網站。
+非官方副本，與 Meta 無關。內容權利屬於 Meta，以[官方網站](https://developers.facebook.com/documentation/threads/)為準。
