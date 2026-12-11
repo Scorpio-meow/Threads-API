@@ -1,1 +1,0 @@
-# Get started with the Threads MCP server

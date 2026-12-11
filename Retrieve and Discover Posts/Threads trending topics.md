@@ -12,8 +12,11 @@ The Threads Trending Topics API provides businesses with data on current trendin
 
 * The Threads Trending Topics API is only for retrieving public trends and their related Threads posts. You may not transfer or modify trending Threads data, and you must restrict your app users from transferring or modifying trending Threads data.
 * Only trending topics being surfaced on the Threads app for the following jurisdictions are available through the API:
-    * USA
-    * Japan
+    * Brazil (BR)
+    * Japan (JP)
+    * Taiwan (TW)
+    * USA (US)
+    * Vietnam (VN)
 
 ## Permissions
 
@@ -37,7 +40,7 @@ If your app has not been approved for the **Threads Trending Topics** feature, y
 | Name | Description |
 | --- | --- |
 | `access_token`<br><br>string | **Required.**<br>Threads API [app access token](https://developers.facebook.com/documentation/threads/get-started/app-access-tokens).<br><br>**Example:** `"TH\|<THREADS_APP_ID>\|<THREADS_APP_SECRET>"` |
-| `country_code`<br><br>string | **Required.**<br>The country code of the country to fetch trending topics from.<br><br>**Values:** `US`, `JP` |
+| `country_code`<br><br>string | **Required.**<br>The country code of the country to fetch trending topics from.<br><br>**Values:** `BR`, `JP`, `TW`, `US`, `VN` |
 
 ### Returned fields
 

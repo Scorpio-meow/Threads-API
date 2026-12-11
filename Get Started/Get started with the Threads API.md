@@ -35,7 +35,7 @@ Permission grants made by app users with public profiles are valid for 90 days. 
 
 ### Threads user access tokens
 
-API authentication is handled by Threads user access tokens that conform to the OAuth 2.0 protocol. Access tokens are app-scoped (unique to the app and user pair) and can be short-lived or long-lived. API requests that query Threads users or publish Threads media must include a Threads user access token. Use the [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken/) to debug your Threads user access token.
+API authentication is handled by Threads user access tokens that conform to the OAuth 2.0 protocol. Access tokens are app-scoped (unique to the app and user pair) and can be short-lived or long-lived. API requests that query Threads users or publish Threads media must include a Threads user access token. Send it in the `access_token` parameter, as the examples in this documentation show, or in an `Authorization: Bearer <ACCESS_TOKEN>` request header. Use the [Access Token Debugger](https://developers.facebook.com/tools/debug/accesstoken/) to debug your Threads user access token.
 
 #### Short-lived access tokens
 

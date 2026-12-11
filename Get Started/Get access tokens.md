@@ -83,6 +83,12 @@ https://socialsizzle.herokuapp.com/auth/?error=access_denied
   &error_description=The+user+denied+your+request
 ```
 
+### Request additional permissions
+
+App users grant only the permissions listed in the `scope` parameter. If you add a feature that needs another permission, app users who already authorized your app must grant the new permission to your app. Until they do, requests that need it fail for those users. Request all the permissions your app needs in `scope`, not only the new one.
+
+Use the [Debug Token API](https://developers.facebook.com/documentation/threads/reference/debug) to [check which permissions an access token includes](https://developers.facebook.com/documentation/threads/reference/debug#get-debug_token).
+
 ## Step 2: Exchange the code for a token
 
 Once you receive a code, exchange it for a short-lived access token by sending a `POST` request to the following endpoint:
@@ -128,6 +134,8 @@ If successful, the API returns a JSON payload containing the app user's short-li
 ```
 
 Capture the `access_token` value. This is the user's short-lived Threads user access token, which your app can use to access Threads API endpoints.
+
+**Note:** `user_id` is returned as a JSON number, not a string. Threads user IDs can be larger than the largest integer that 64-bit floating-point numbers can represent exactly. JSON parsers that store numbers that way, such as JavaScript's `JSON.parse`, may change the ID without an error. Be sure to use a JSON parser that keeps large numbers intact. You can also use the [User API](https://developers.facebook.com/documentation/threads/reference/user) to [get the same ID as a string](https://developers.facebook.com/documentation/threads/reference/user#get---threads-user-id--fields-id-username----).
 
 ### Example rejected response {#sample-rejected-response}
 

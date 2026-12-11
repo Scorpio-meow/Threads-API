@@ -34,7 +34,7 @@ This endpoint also uses these [common parameters](#common-parameters): `access_t
 | `reply_control`<br><br>string | **Optional.**  <br>Specifies who can reply to the post.  <br>**Values:** `everyone`, `accounts_you_follow`, `mentioned_only`, `parent_post_author_only`, `followers_only` |
 | `allowlisted_country_codes`<br><br>list of strings | **Optional.**  <br>A list of valid [ISO 3166-1 alpha-2 country codes](https://www.iso.org/obp/ui/#search) that represents the countries where this media should be shown. If this parameter is passed in, the media is not shown to Threads profiles in countries outside of this list. |
 | `alt_text`<br><br>string | **Optional.**  <br>The accessibility text label or description for an image or video in a Threads post.  <br>**Note:** The maximum length of `alt_text` is 1,000 characters. |
-| `link_attachment`<br><br>URL string | **Optional.**  <br>The URL attached to a Threads post. |
+| `link_attachment`<br><br>URL string | **Optional.**  <br>The URL attached to a Threads post. A link to a Threads post quotes that post instead. |
 | `quote_post_id`<br><br>numeric string | **Optional.**  <br>ID of the post to quote. |
 | `poll_attachment`<br><br>object | **Optional.**  <br>The options for a post with a poll attachment. |
 | `auto_publish_text`<br><br>Boolean | **Optional.**  <br>When set to `true`, a Threads post is published automatically when a Threads [media container](https://developers.facebook.com/documentation/threads/posts#step-1-create-a-threads-media-container) is created without needing to go through the extra [publish step](https://developers.facebook.com/documentation/threads/posts#step-2-publish-the-threads-media-container).  <br>**Note:** This only works for text posts. |
@@ -46,7 +46,7 @@ This endpoint also uses these [common parameters](#common-parameters): `access_t
 | `is_ghost_post`<br><br>Boolean | **Optional.**  <br>Whether the post is a ghost post.<br><br>**Values:** `true`, `false` |
 | `enable_reply_approvals`<br><br>Boolean | **Optional.**  <br>Whether the post should have reply approvals enabled.<br><br>**Values:** `true`, `false` |
 | `crossreshare_to_ig`<br><br>Boolean | **Optional.**  <br>Cross-shares a Threads post to a linked Instagram account as a Story when set to `true`.  <br>**Values:** `true`, `false` *(default)* |
-| `crossreshare_to_ig_dark_mode`<br><br>Boolean | **Optional.**  <br>Cross-shares a Threads post to a linked Instagram account as a Story in dark mode when set to `true`.  <br>**Values:** `true`, `false` *(default)* |
+| `crossreshare_to_ig_dark_mode`<br><br>Boolean | **Optional.**  <br>Set to `true` to use dark mode for the Story. This parameter does not enable sharing. For dark mode, set both `crossreshare_to_ig` and `crossreshare_to_ig_dark_mode` to `true` on the same request.  <br>**Values:** `true`, `false` *(default)* |
 | `location_id`<br><br>numeric string | **Optional.**  <br>The ID of the location to tag.  <br>**Note:** Use the [`GET /location_search`](https://developers.facebook.com/documentation/threads/reference/location-search) endpoint to find location IDs. |
 
 ## `POST /{threads-user-id}/threads_publish`

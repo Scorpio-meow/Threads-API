@@ -1,8 +1,8 @@
 # Threads API 文件（Markdown 整理版）
 
-> Meta 官方 [Threads API 文件](https://developers.facebook.com/documentation/threads/) 的 Markdown 副本，共 58 頁，保留官方的章節結構，方便在編輯器、Git、AI 工具與 RAG 中搜尋與引用。
+> Meta 官方 [Threads API 文件](https://developers.facebook.com/documentation/threads/) 的 Markdown 副本，共 50 頁，保留官方的章節結構，方便在編輯器、Git、AI 工具與 RAG 中搜尋與引用。
 
-- **最後同步**：2026-11-27（官方 Changelog 最新一筆：2026-08-18）
+- **最後同步**：2026-12-11（官方 Changelog 最新一筆：2026-08-18）
 - **性質**：非官方整理，文件內容的權利屬於 Meta；實際行為請以官方網站為準。
 
 ## 快速開始
@@ -27,7 +27,6 @@
 | 嵌入貼文或個人檔案、做分享連結 | [Embed a Threads post](./Embed%20a%20Threads%20post.md)、[Web intents](./Web%20intents.md) |
 | 速率限制與媒體規格 | [Threads API overview](./Threads%20API%20overview.md) |
 | 排查錯誤、檢查 token | [Threads API troubleshooting](./Threads%20API%20Troubleshooting/Threads%20API%20troubleshooting.md)、[Debug access token](./Threads%20API%20Troubleshooting/Debug%20access%20token.md) |
-| 用 AI 助理連上 Threads（MCP） | [Threads MCP server](./Threads%20MCP%20server/Threads%20MCP%20server.md)（2026-11-27 時各頁只有標題） |
 | 了解最近改了什麼 | [Threads Changelog](./Threads%20Changelog.md) |
 
 ## 目錄結構
@@ -42,7 +41,6 @@
 | [`Threads API Reference/`](./Threads%20API%20Reference) | 10 | 各端點與參數的參考頁（Publishing、Media Retrieval、User、Insights 等） |
 | [`Threads API Troubleshooting/`](./Threads%20API%20Troubleshooting) | 2 | 疑難排解與 access token 除錯 |
 | [`Tools and Resources/`](./Tools%20and%20Resources) | 2 | Postman Collection 等工具 |
-| [`Threads MCP server/`](./Threads%20MCP%20server) | 8 | Threads MCP server：總覽、入門、發文、成效、工具參考、疑難排解、changelog（2026-11-27 時各頁只有標題） |
 
 ## 完整索引
 
@@ -138,21 +136,6 @@
 | [Tools and resources](./Tools%20and%20Resources/Tools%20and%20resources.md) | [https://developers.facebook.com/documentation/threads/tools-and-resources](https://developers.facebook.com/documentation/threads/tools-and-resources) |
 | [Threads API Postman collection](./Tools%20and%20Resources/Threads%20API%20Postman%20collection.md) | [https://developers.facebook.com/documentation/threads/tools-and-resources/postman-collection](https://developers.facebook.com/documentation/threads/tools-and-resources/postman-collection) |
 
-### Threads MCP server
-
-2026-11-27 同步時，官方這 8 頁只有標題、沒有內文，網頁版也一樣是空白。
-
-| 頁面 | 官方網址 |
-| --- | --- |
-| [Threads MCP server](./Threads%20MCP%20server/Threads%20MCP%20server.md) | [https://developers.facebook.com/documentation/threads/mcp-server](https://developers.facebook.com/documentation/threads/mcp-server) |
-| [Threads MCP server overview](./Threads%20MCP%20server/Threads%20MCP%20server%20overview.md) | [https://developers.facebook.com/documentation/threads/mcp-server/overview](https://developers.facebook.com/documentation/threads/mcp-server/overview) |
-| [Get started with the Threads MCP server](./Threads%20MCP%20server/Get%20started%20with%20the%20Threads%20MCP%20server.md) | [https://developers.facebook.com/documentation/threads/mcp-server/get-started](https://developers.facebook.com/documentation/threads/mcp-server/get-started) |
-| [Publish posts with the Threads MCP server](./Threads%20MCP%20server/Publish%20posts%20with%20the%20Threads%20MCP%20server.md) | [https://developers.facebook.com/documentation/threads/mcp-server/publishing-posts](https://developers.facebook.com/documentation/threads/mcp-server/publishing-posts) |
-| [Threads MCP server insights](./Threads%20MCP%20server/Threads%20MCP%20server%20insights.md) | [https://developers.facebook.com/documentation/threads/mcp-server/insights](https://developers.facebook.com/documentation/threads/mcp-server/insights) |
-| [Threads MCP server tool reference](./Threads%20MCP%20server/Threads%20MCP%20server%20tool%20reference.md) | [https://developers.facebook.com/documentation/threads/mcp-server/tool-reference](https://developers.facebook.com/documentation/threads/mcp-server/tool-reference) |
-| [Threads MCP server troubleshooting](./Threads%20MCP%20server/Threads%20MCP%20server%20troubleshooting.md) | [https://developers.facebook.com/documentation/threads/mcp-server/troubleshooting](https://developers.facebook.com/documentation/threads/mcp-server/troubleshooting) |
-| [Threads MCP server changelog](./Threads%20MCP%20server/Threads%20MCP%20server%20changelog.md) | [https://developers.facebook.com/documentation/threads/mcp-server/changelog](https://developers.facebook.com/documentation/threads/mcp-server/changelog) |
-
 ## 命名與格式
 
 - **檔名等於該頁的官方標題**（頁面的 H1，含大小寫），例如 `Threads poll attachments.md`、`Ghost posts.md`。官方改標題時，檔名也跟著改。
@@ -164,7 +147,7 @@
 官方站把每一頁都以原始 Markdown 提供：在頁面網址後加 `.md` 即可取得，頁面清單則在 `llms.txt`。
 
 ```bash
-# 頁面清單（目前為 58 頁）
+# 頁面清單（目前為 50 頁）
 curl -sL https://developers.facebook.com/documentation/threads/llms.txt
 
 # 單頁原始 Markdown，例如 Changelog

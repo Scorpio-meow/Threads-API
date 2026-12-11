@@ -19,6 +19,8 @@ You can quote another post when making a request to the `POST /threads` endpoint
 
 * `quote_post_id` — ID of another post that you want to quote.
 
+You can also quote a post with a link to it. For a text post, set the `link_attachment` parameter to the post's link, such as `https://www.threads.com/@{username}/post/{shortcode}`, and the post is quoted, as in the Threads app. Quoting works the same either way: if the post can't be found, or its owner has a private profile, the request fails. If the request also sets `quote_post_id`, that post is quoted and the link is ignored. A short `threads.com/share/` link to a post works the same way.
+
 ### Example request
 
 ```bash

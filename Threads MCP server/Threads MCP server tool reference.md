@@ -1,1 +1,0 @@
-# Threads MCP server tool reference

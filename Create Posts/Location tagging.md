@@ -16,23 +16,17 @@ If your app has not been approved for advanced access for the `threads_content_p
 
 ## Search
 
-You can search for locations by sending a request to the [`GET /location_search` endpoint](https://developers.facebook.com/documentation/threads/reference/location-search). Include the parameter(s) from one of the following options in your request:
+Use [`GET /location_search`](https://developers.facebook.com/documentation/threads/reference/location-search) to find locations by text or coordinates. Provide `q` for a text search or both `latitude` and `longitude` for a coordinate search. You can also combine all three parameters.
 
-* `q` — A query to search for locations by.  
-or
-* `latitude` — The latitude of a location.
-* `longitude` — The longitude of a location.
-
-At least one of the above parameter options must be provided in the request. All three can be used together.
-
-**Note:** If your app has not been approved for the `threads_location_tagging` permission, the endpoint searches only the query "Menlo Park". After approval, all queries are searchable.
+**Note:** With standard access to `threads_location_tagging`, the endpoint searches for "Menlo Park" instead of using the submitted query or coordinates. With advanced access, it uses the search parameters you send.
 
 ### Example request with query
 
 ```bash
 curl -i -G \
   "https://graph.threads.com/v1.0/location_search?access_token=<ACCESS_TOKEN>" \
-  --data-urlencode "q=some place"
+  --data-urlencode "q=some place" \
+  -d "fields=id,name,address,city,country,latitude,longitude,postal_code"
 ```
 
 ### Example request with latitude and longitude
@@ -41,7 +35,8 @@ curl -i -G \
 curl -i -G \
   "https://graph.threads.com/v1.0/location_search?access_token=<ACCESS_TOKEN>" \
   -d "latitude=12.3456" \
-  -d "longitude=12.3456"
+  -d "longitude=12.3456" \
+  -d "fields=id,name,address,city,country,latitude,longitude,postal_code"
 ```
 
 ### Example response
@@ -50,7 +45,7 @@ curl -i -G \
 {
   "data": [
     {
-      "id": 12345,
+      "id": "12345",
       "name": "Facebook Headquarters",
       "address": "1 Hacker Way",
       "city": "Menlo Park",
@@ -58,13 +53,12 @@ curl -i -G \
       "latitude": 37.48375115774628,
       "longitude": -122.14892131843617,
       "postal_code": "94025"
-    },
-    ...
+    }
   ]
 }
 ```
 
-The requests above return a list of locations based on the search parameters. The `location_search` response is not paginated.
+Location IDs are returned as strings. If you omit `fields`, the response includes `id` and `name` by default. The `location_search` response is not paginated.
 
 ## Tagging
 
